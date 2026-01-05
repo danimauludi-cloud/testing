@@ -1,0 +1,18 @@
+<input id="nama">
+<input id="email">
+<button onclick="kirim()">Simpan</button>
+
+<script>
+function kirim(){
+  fetch("http://127.0.0.1:8000/simpan",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({
+      nama: nama.value,
+      email: email.value
+    })
+  })
+  .then(res => res.json())
+  .then(data => alert(data.msg));
+}
+</script>
